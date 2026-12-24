@@ -1,6 +1,6 @@
 extends Node2D
 
-@onready var interaction_label = $CanvasLayer/InteractionLabel
+@onready var interaction_label = $CanvasLayer/UI/InteractionLabel
 @onready var switch = $Switch
 
 @export var collectible_scene: PackedScene
@@ -34,6 +34,10 @@ func _process(delta: float) -> void:
 		
 	if Input.is_action_just_pressed("restart"):
 		get_tree().reload_current_scene()
+		
+	if Input.is_action_just_pressed("ui_cancel"):
+		$CanvasLayer/UI/PauseMenu.visible = not $CanvasLayer/UI/PauseMenu.visible
+		get_tree().paused = not get_tree().paused
 		
 		
 func _on_switch_body_entered(body: Node2D) -> void:

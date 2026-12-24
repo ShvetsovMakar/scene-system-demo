@@ -111,18 +111,26 @@ atlas = ExtResource("2_jgclp")
 region = Rect2(144, 144, 16, 16)
 
 [node name="Room" type="Node2D" unique_id=16695015]
+process_mode = 3
 script = ExtResource("1_jms3s")
 collectible_scene = ExtResource("7_2t5aq")
 collectible_texture = SubResource("AtlasTexture_8v2ha")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=284206154]
 
-[node name="InteractionLabel" type="Label" parent="CanvasLayer" unique_id=880445697]
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=887013442]
+custom_minimum_size = Vector2(1920, 1080)
+custom_maximum_size = Vector2(1920, 1080)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="InteractionLabel" type="Label" parent="CanvasLayer/UI" unique_id=880445697]
 visible = false
-offset_left = 6.0
-offset_top = 18.0
-offset_right = 401.0
-offset_bottom = 117.0
+layout_mode = 0
+offset_right = 816.0
+offset_bottom = 110.0
 offset_transform_enabled = true
 offset_transform_position = Vector2(20, 10)
 text = "Press E to activate"
@@ -131,7 +139,43 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_trim_flags = 128
 
+[node name="PauseMenu" type="Control" parent="CanvasLayer/UI" unique_id=1398660287]
+process_mode = 2
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="CanvasLayer/UI/PauseMenu" unique_id=820483462]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI/PauseMenu/Panel" unique_id=256006379]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -23.5
+offset_right = 23.5
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_visual_only = false
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/PauseMenu/Panel/VBoxContainer" unique_id=1091966314]
+layout_mode = 2
+text = "Pause"
+
 [node name="Ground" type="Sprite2D" parent="." unique_id=1575497244]
+process_mode = 1
 position = Vector2(735.00024, 425.49963)
 scale = Vector2(729.37506, 657.43744)
 texture = ExtResource("2_jgclp")
@@ -139,6 +183,7 @@ region_enabled = true
 region_rect = Rect2(0, 64, 16, 16)
 
 [node name="Switch" type="Area2D" parent="." unique_id=1446833016]
+process_mode = 1
 position = Vector2(567, 867)
 script = ExtResource("3_j71au")
 interaction_data = ExtResource("4_j71au")
@@ -153,6 +198,7 @@ region_rect = Rect2(80, 160, 16, 16)
 shape = SubResource("CapsuleShape2D_p37mu")
 
 [node name="Anvil" type="StaticBody2D" parent="." unique_id=2057932940]
+process_mode = 1
 position = Vector2(1000, 336)
 scale = Vector2(10, 10)
 collision_layer = 2
@@ -167,6 +213,7 @@ region_enabled = true
 region_rect = Rect2(32, 96, 16, 16)
 
 [node name="Chest" type="StaticBody2D" parent="." unique_id=411251181]
+process_mode = 1
 position = Vector2(1367, 342)
 scale = Vector2(10, 10)
 collision_layer = 2
@@ -181,6 +228,7 @@ region_enabled = true
 region_rect = Rect2(80, 112, 16, 16)
 
 [node name="Building" type="Node2D" parent="." unique_id=369839094]
+process_mode = 1
 
 [node name="Door" type="StaticBody2D" parent="Building" unique_id=1881019641]
 position = Vector2(1267, 667)
@@ -413,6 +461,7 @@ region_rect = Rect2(32, 0, 16, 16)
 shape = SubResource("RectangleShape2D_57qmd")
 
 [node name="Collectibles" type="Node2D" parent="." unique_id=416233971]
+process_mode = 1
 
 [node name="Potion" parent="Collectibles" unique_id=333888693 instance=ExtResource("7_2t5aq")]
 position = Vector2(999, 491)
@@ -425,6 +474,7 @@ scale = Vector2(10, 10)
 texture = SubResource("AtlasTexture_hw8rl")
 
 [node name="Player" parent="." unique_id=1959803989 instance=ExtResource("4_kkhnv")]
+process_mode = 1
 position = Vector2(1162, 933)
 scale = Vector2(0.99999994, 0.99999994)
 
