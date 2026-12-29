@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://c77gehmwqi442"
-path="res://.godot/imported/pixel_purf.ttf-bbee37b3f4ef61cc76c7f503d60010f6.fontdata"
+path="res://.godot/imported/pixel_purf.ttf-b0f231425d135afddfa024c07eb2d6b0.fontdata"
 
 [deps]
 
-source_file="res://scene-system-demo/assets/fonts/pixel_purf.ttf"
-dest_files=["res://.godot/imported/pixel_purf.ttf-bbee37b3f4ef61cc76c7f503d60010f6.fontdata"]
+source_file="res://assets/fonts/pixel_purf.ttf"
+dest_files=["res://.godot/imported/pixel_purf.ttf-b0f231425d135afddfa024c07eb2d6b0.fontdata"]
 
 [params]
 
