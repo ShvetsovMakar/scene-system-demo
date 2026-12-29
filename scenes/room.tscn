@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://caflk6jxg5r88"]
 
-[ext_resource type="Script" uid="uid://bniothyaop2p4" path="res://scene-system-demo/scripts/room.gd" id="1_jms3s"]
-[ext_resource type="Texture2D" uid="uid://bc7rrmm2h1owt" path="res://scene-system-demo/assets/sprites/tilemap_packed.png" id="2_jgclp"]
-[ext_resource type="FontFile" uid="uid://c77gehmwqi442" path="res://scene-system-demo/assets/fonts/pixel_purf.ttf" id="2_kkhnv"]
-[ext_resource type="Script" uid="uid://cury24jlow2x5" path="res://scene-system-demo/scripts/switch.gd" id="3_j71au"]
-[ext_resource type="Resource" uid="uid://cbcg0h8b3cug2" path="res://scene-system-demo/resources/interactions/switch_data.tres" id="4_j71au"]
-[ext_resource type="Script" uid="uid://dfnq5vrjfdhbj" path="res://scene-system-demo/scripts/door.gd" id="4_jgclp"]
-[ext_resource type="PackedScene" uid="uid://uhtbgpu15a07" path="res://scene-system-demo/scenes/player.tscn" id="4_kkhnv"]
-[ext_resource type="PackedScene" uid="uid://cv0urs1ynpjxo" path="res://scene-system-demo/scenes/collectible.tscn" id="7_2t5aq"]
+[ext_resource type="Script" uid="uid://bniothyaop2p4" path="res://scripts/room.gd" id="1_jms3s"]
+[ext_resource type="Texture2D" uid="uid://bc7rrmm2h1owt" path="res://assets/sprites/tilemap_packed.png" id="2_jgclp"]
+[ext_resource type="FontFile" uid="uid://c77gehmwqi442" path="res://assets/fonts/pixel_purf.ttf" id="2_kkhnv"]
+[ext_resource type="Script" uid="uid://cury24jlow2x5" path="res://scripts/switch.gd" id="3_j71au"]
+[ext_resource type="Resource" uid="uid://cbcg0h8b3cug2" path="res://resources/interactions/switch_data.tres" id="4_j71au"]
+[ext_resource type="Script" uid="uid://dfnq5vrjfdhbj" path="res://scripts/door.gd" id="4_jgclp"]
+[ext_resource type="PackedScene" uid="uid://uhtbgpu15a07" path="res://scenes/player.tscn" id="4_kkhnv"]
+[ext_resource type="Script" uid="uid://bsyehbldp7cw1" path="res://scripts/pause_menu.gd" id="5_ybpoa"]
+[ext_resource type="PackedScene" uid="uid://cv0urs1ynpjxo" path="res://scenes/collectible.tscn" id="7_2t5aq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8v2ha"]
 atlas = ExtResource("2_jgclp")
@@ -19,6 +20,27 @@ font_size = 128
 outline_size = 16
 outline_color = Color(0.0055800346, 0.015804244, 0.0042886026, 1)
 shadow_size = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dqbv"]
+bg_color = Color(0.45882353, 0.6, 0.14509805, 0.76862746)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eom3m"]
+bg_color = Color(0.3721879, 0.6, 0.1264697, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qtoah"]
+bg_color = Color(0.37419048, 0.6, 0.08567101, 0.7764706)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p37mu"]
 radius = 41.0
@@ -148,6 +170,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("5_ybpoa")
 
 [node name="Panel" type="Panel" parent="CanvasLayer/UI/PauseMenu" unique_id=820483462]
 layout_mode = 1
@@ -169,10 +192,46 @@ grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
 offset_transform_visual_only = false
+theme_override_constants/separation = 100
 
 [node name="Label" type="Label" parent="CanvasLayer/UI/PauseMenu/Panel/VBoxContainer" unique_id=1091966314]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 32)
+theme_override_fonts/font = ExtResource("2_kkhnv")
+theme_override_font_sizes/font_size = 100
 text = "Pause"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="CanvasLayer/UI/PauseMenu/Panel/VBoxContainer" unique_id=35858936]
+custom_minimum_size = Vector2(400, 200)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_kkhnv")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_7dqbv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_eom3m")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qtoah")
+text = "Resume"
+
+[node name="MainMenuButton" type="Button" parent="CanvasLayer/UI/PauseMenu/Panel/VBoxContainer" unique_id=1328747709]
+custom_minimum_size = Vector2(400, 200)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_kkhnv")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_7dqbv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_eom3m")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qtoah")
+text = "Main Menu"
+
+[node name="ExitButton" type="Button" parent="CanvasLayer/UI/PauseMenu/Panel/VBoxContainer" unique_id=1187630804]
+custom_minimum_size = Vector2(400, 200)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_kkhnv")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_7dqbv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_eom3m")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qtoah")
+text = "Exit"
 
 [node name="Ground" type="Sprite2D" parent="." unique_id=1575497244]
 process_mode = 1
@@ -478,5 +537,8 @@ process_mode = 1
 position = Vector2(1162, 933)
 scale = Vector2(0.99999994, 0.99999994)
 
+[connection signal="pressed" from="CanvasLayer/UI/PauseMenu/Panel/VBoxContainer/ResumeButton" to="CanvasLayer/UI/PauseMenu" method="_on_resume_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/PauseMenu/Panel/VBoxContainer/MainMenuButton" to="CanvasLayer/UI/PauseMenu" method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/PauseMenu/Panel/VBoxContainer/ExitButton" to="CanvasLayer/UI/PauseMenu" method="_on_exit_button_pressed"]
 [connection signal="body_entered" from="Switch" to="Switch" method="_on_body_entered"]
 [connection signal="body_exited" from="Switch" to="Switch" method="_on_body_exited"]
