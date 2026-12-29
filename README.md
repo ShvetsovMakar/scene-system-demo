@@ -28,6 +28,7 @@ This is a game where a player can move in all directions and interact with diffe
 | WASD | Move the player |
 | E | Interact with objects |
 | Escape | Open / close pause menu |
+| R | Restart the game |
 
 ## Project Structure
 
